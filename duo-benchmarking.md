@@ -13,6 +13,9 @@ Models:
 
 Context: 4096t
 
+## Summary
+
+Can get ~2x
 
 ### No speculation
 ```
@@ -27,7 +30,11 @@ llama_print_timings:       total time =  108173.03 ms /   546 tokens
 1.56s user 5.04s system 5% cpu 1:54.20 total
 ```
 
-### 4 tokens speculation + fp16 draft
+
+## FP16 Draft
+
+
+### 4 tokens speculation
 ```
 time ./_build/duo -m ../llms/gguf/llama3.1.70b.f16.inst.gguf -md ../llms/gguf/llama8b.fp16.inst.gguf -f ./test_prompt.txt -n 512 --draft 4 -ngl 99 -ngld 0 -c 4096
 
@@ -37,13 +44,15 @@ ggml_metal_free: deallocating
 
 ```
 
-### 5 tokens speculation + fp16 draft
+### 5 tokens speculation
 ```
 time ./_build/duo -m ../llms/gguf/llama3.1.70b.f16.inst.gguf -md ../llms/gguf/llama8b.fp16.inst.gguf -f ./test_prompt.txt -n 512 --draft 5 -ngl 99 -ngld 0 -c 4096
 1138.39s user 26.48s system 1300% cpu 1:29.59 total
 ```
 
-### 5 token speculation + Q6 draft model:
+## Q6 Draft
+
+### 5 token speculation
 
 ```
 time ./_build/duo -m ../llms/gguf/llama3.1.70b.f16.inst.gguf -md ../llms/gguf/llama8b.Q6_K.inst.gguf -f ./test_prompt.txt -n 512 --draft 5 -ngl 99 -ngld 0 -c 4096
@@ -52,7 +61,7 @@ ggml_metal_free: deallocating
 ./_build/duo -m ../llms/gguf/llama3.1.70b.f16.inst.gguf -md  -f  -n 512  5  9  595.52s user 14.90s system 773% cpu 1:18.91 total
 ```
 
-### 6 token speculation + Q6 draft model:
+### 6 token speculation
 
 ```
 time ./_build/duo -m ../llms/gguf/llama3.1.70b.f16.inst.gguf -md ../llms/gguf/llama8b.Q6_K.inst.gguf -f ./test_prompt.txt -n 512 --draft 6 -ngl 99 -ngld 0 -c 4096
@@ -61,7 +70,7 @@ ggml_metal_free: deallocating
 ./_build/duo -m ../llms/gguf/llama3.1.70b.f16.inst.gguf -md  -f  -n 512  5  9  662.96s user 12.44s system 992% cpu 1:08.08 total
 ```
 
-### 7 token speculation + Q6 draft model:
+### 7 token speculation
 
 ```
 time ./_build/duo -m ../llms/gguf/llama3.1.70b.f16.inst.gguf -md ../llms/gguf/llama8b.Q6_K.inst.gguf -f ./test_prompt.txt -n 512 --draft 7 -ngl 99 -ngld 0 -c 4096
@@ -71,8 +80,9 @@ ggml_metal_free: deallocating
 ./_build/duo -m ../llms/gguf/llama3.1.70b.f16.inst.gguf -md  -f  -n 512  7  9  746.57s user 13.10s system 1100% cpu 1:09.04 total
 ```
 
+## Q4_K draft
 
-### 6 tokens + Q4_K draft model
+### 6 tokens
 
 ```
 time ./_build/duo -m ../llms/gguf/llama3.1.70b.f16.inst.gguf -md ../llms/gguf/llama8b.Q4_K.inst.gguf -f ./test_prompt.txt -n 512 --draft 6 -ngl 99 -ngld 0 -c 4096
@@ -82,12 +92,45 @@ ggml_metal_free: deallocating
 
 ```
 
-### 7 tokens + Q4_K draft model
+### 7 tokens
 ```
 time ./_build/duo -m ../llms/gguf/llama3.1.70b.f16.inst.gguf -md ../llms/gguf/llama8b.Q4_K.inst.gguf -f ./test_prompt.txt -n 512 --draft 7 -ngl 99 -ngld 0 -c 4096
 
 tokens: 512 tps: 9.25817
 ggml_metal_free: deallocating
 ./_build/duo -m ../llms/gguf/llama3.1.70b.f16.inst.gguf -md  -f  -n 512  7  9  587.84s user 11.65s system 953% cpu 1:02.90 total
+```
+
+### 8 tokens
+
+```
+time ./_build/duo -m ../llms/gguf/llama3.1.70b.f16.inst.gguf -md ../llms/gguf/llama8b.Q4_K.inst.gguf -f ./test_prompt.txt -n 512 --draft 8 -ngl 99 -ngld 0 -c 4096
+...
+tokens: 513 tps: 9.36503
+ggml_metal_free: deallocating
+./_build/duo -m ../llms/gguf/llama3.1.70b.f16.inst.gguf -md  -f  -n 512  8  9  637.24s user 11.56s system 1042% cpu 1:02.25 total
+
+```
+
+### 9 tokens
+
+```
+
+./_build/duo -m ../llms/gguf/llama3.1.70b.f16.inst.gguf -md ../llms/gguf/llama8b.Q4_K.inst.gguf -f ./test_prompt.txt -n 512 --draft 9 -ngl 99 -ngld 0 -c 4096
+
+tokens: 512 tps: 9.4619
+ggml_metal_free: deallocating
+./_build/duo -m ../llms/gguf/llama3.1.70b.f16.inst.gguf -md  -f  -n 512  9  9  679.92s user 12.23s system 1120% cpu 1:01.76 total
+
+```
+
+### 10 tokens
+
+```
+time ./_build/duo -m ../llms/gguf/llama3.1.70b.f16.inst.gguf -md ../llms/gguf/llama8b.Q4_K.inst.gguf -f ./test_prompt.txt -n 512 --draft 10 -ngl 99 -ngld 0 -c 4096
+
+tokens: 519 tps: 9.37436
+ggml_metal_free: deallocating
+./_build/duo -m ../llms/gguf/llama3.1.70b.f16.inst.gguf -md  -f  -n 512  10    737.46s user 12.27s system 1188% cpu 1:03.07 total
 ```
 
