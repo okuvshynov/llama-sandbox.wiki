@@ -15,7 +15,7 @@ Context: 4096t
 
 ### No speculation
 ```
-time ./llama-cli -m ../llms/gguf/llama3.1.70b.f16.inst.gguf -n 512 -c 4096 -f ../llama_duo/test_prompt.txt -ngl 99
+time ./llama-cli -m ../llms/gguf/mistral2407.q8.gguf -n 512 -c 4096 -f ../llama_duo/test_prompt.txt -ngl 99
 
 llama_print_timings:        load time =    6360.38 ms
 llama_print_timings:      sample time =      10.40 ms /   512 runs   (    0.02 ms per token, 49211.84 tokens per second)
