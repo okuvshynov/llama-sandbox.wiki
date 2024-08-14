@@ -36,7 +36,7 @@ tokens: 516 tps: 6.09992
 736.18s user 11.97s system 800% cpu 1:33.46 total
 ```
 
-### Q2 draft, 8 tokens
+### Q3 draft, 8 tokens
 
 ```
 time ./_build/duo -m ../llms/gguf/mistral2407.q8.gguf -md ../llms/gguf/mistral7b.Q3.inst.gguf -f ./test_prompt.txt -n 512 --draft 8 -ngl 99 -ngld 0 -c 4096
